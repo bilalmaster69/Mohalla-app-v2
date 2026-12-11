@@ -462,8 +462,8 @@ const BIZCATS=[['food','Food & drink','bag'],['home','Home services','wrench'],[
 const REPORTCATS=[['harassment','Harassment or bullying'],['scam','Scam or fraud'],['fake','Fake identity'],['suspicious','Suspicious behaviour'],['inappropriate','Inappropriate content'],['threat','Threat or safety risk'],['privacy','Shares private information'],['other','Something else']]
 const ISTAT={reported:['Reported','t-gray'],reviewed:['Reviewed','t-blu'],progress:['In progress','t-yel'],resolved:['Resolved','t-teal'],duplicate:['Duplicate','t-gray']}
 const RSTAT={open:['Open','t-teal'],offered:['Offers in','t-pink'],accepted:['Accepted','t-blu'],pending:['Completion pending','t-yel'],completed:['Completed','t-teal'],cancelled:['Cancelled','t-gray'],disputed:['Needs review','t-red'],expired:['Expired','t-gray']}
-const AREAS=[['Gulshan-e-Iqbal','live'],['Gulistan-e-Jauhar','soon'],['North Nazimabad','soon'],['DHA (sample view)','preview'],['Clifton','soon'],['PECHS','soon'],['Federal B. Area','soon'],['Korangi','soon'],['Saddar','soon'],['Malir','soon'],['Nazimabad','soon'],['Bahadurabad','soon']]
-const BLOCKS=[['Block 7 (pilot)','live'],['Block 6','preview'],['Block 13-D','preview'],['Block 10-A','preview']]
+const AREAS=[['Gulshan-e-Iqbal','pilot'],['Gulistan-e-Jauhar','open'],['North Nazimabad','open'],['DHA','open'],['Clifton','open'],['PECHS','open'],['Federal B. Area','open'],['Korangi','open'],['Saddar','open'],['Malir','open'],['Nazimabad','open'],['Bahadurabad','open'],['Gulberg','open'],['Liaquatabad','open'],['New Karachi','open'],['North Karachi','open'],['Orangi Town','open'],['Lyari','open'],['Landhi','open'],['Shah Faisal Colony','open'],['Model Colony','open'],['Kemari','open'],['Garden','open'],['Defence View','open'],['Buffer Zone','open'],['Scheme 33','open'],['Surjani Town','open'],['Baldia Town','open'],['Bin Qasim','open'],['Gadap','open']]
+const BLOCKS=[['Block 7','pilot'],['Block 1','open'],['Block 2','open'],['Block 3','open'],['Block 4','open'],['Block 5','open'],['Block 6','open'],['Block 10','open'],['Block 10-A','open'],['Block 11','open'],['Block 13-A','open'],['Block 13-B','open'],['Block 13-C','open'],['Block 13-D','open'],['Block 14','open'],['Block 15','open'],['Block 16','open'],['Block 17','open'],['Block 18','open'],['Block 19','open']]
 const SKILLS=['Tech help','Tutoring','Cooking','Electrician','Plumbing','Driving','First aid trained','Graphic design','Gardening','Carpentry','Tailoring','Languages','Photography','Fitness']
 const INTERESTS=['Cricket','Gardening','Reading','Volunteering','Food','Technology','Art','Parenting','Walking','Faith & community','Business','Music']
 const COLORS=['#0A857F','#E8336E','#7B3FD0','#C98A00','#2563C9','#D9572B','#3E7D3A']
@@ -853,7 +853,7 @@ function helpStep(d){
  <div class="group mt12">${setRow('My time is flexible','Helpers can suggest another time',d.flex,'helpFlex')}</div>
  <label class="lb">How urgent is it?</label><div class="seg">${[['low','Whenever'],['normal','Normal'],['urgent','Urgent today']].map(u=>`<button class="${d.urg===u[0]?'on':''}" data-a="helpUrg" data-v="${u[0]}">${u[1]}</button>`).join('')}</div>
  ${d.urg==='urgent'?`<div class="err mt12">${ic('alert')}<div><b>Is it an emergency?</b> Call Rescue 1122, Police 15 or Edhi 115. Neighbours may not see this in time. <button class="link" data-go="safety">Emergency numbers</button></div></div>`:''}`}
- if(d.step===4)return `<h1 class="mt8">Who can see it?</h1>${[['block','My block (Block 7)','Confirmed neighbours in Block 7'],['nearby','Nearby blocks','Block 7 plus Blocks 6 and 13-D when they go live'],['connections','Only my connections','People you’ve connected with']].map(a=>`<button class="opt ${d.aud===a[0]?'on':''}" data-a="helpAud" data-v="${a[0]}"><span class="rd"></span><span class="lt"><b>${a[1]}</b><span>${a[2]}</span></span></button>`).join('')}
+ if(d.step===4)return `<h1 class="mt8">Who can see it?</h1>${[['block','My block (Block 7)','Confirmed neighbours in Block 7'],['nearby','Nearby blocks','Your block and the blocks around it'],['connections','Only my connections','People you’ve connected with']].map(a=>`<button class="opt ${d.aud===a[0]?'on':''}" data-a="helpAud" data-v="${a[0]}"><span class="rd"></span><span class="lt"><b>${a[1]}</b><span>${a[2]}</span></span></button>`).join('')}
  <label class="lb">Approximate place</label><div class="chips">${['Near the park, Block 7','Block 7 market','Main road, near Block 7','Mosque lane','Block 7 (no detail)'].map(p=>`<button class="chip ${d.area===p?'on':''}" data-a="helpArea" data-v="${esc(p)}">${esc(p)}</button>`).join('')}</div>
  <div class="info mt12">${ic('lock')}<div>Your house number is never shown. You share the exact place in a private chat, only with the helper you accept.</div></div>`
  const c=catOf(HELPCATS,d.cat);return `<h1 class="mt8">Check before posting</h1><article class="card post mt12"><div class="hd">${avatar('me','s')}<div class="who"><div class="nm">${esc(me().name)}</div><div class="meta">${esc(d.area)} · just now</div></div>${d.urg==='urgent'?'<span class="tag t-red">Urgent</span>':''}</div><div class="bd"><div class="row wrap" style="gap:6px"><span class="tag t-pink">${ic('hand')}Help request</span>${catTag(HELPCATS,d.cat)}</div><h3>${esc(d.title||'Untitled request')}</h3><p class="txt">${esc(d.desc)}</p><p class="small muted mt8">${ic('clock')} ${when(parseLocal(d.date,d.time))}${d.flex?' · flexible':''}</p></div></article>
@@ -1148,7 +1148,7 @@ obSignin:()=>{const e=$('#siEmail').value;if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
 obGoogle:()=>{S.set.onboarded=true;tab('home');toast('Demo: signed in with Google (simulated)')},
 obRecover:()=>{if(!$('#rcEmail').value.includes('@')){toast('Add an email so we can reach you');return}back();toast('Recovery request sent. A staff member will email you (demo).')},
 areaSearch:el=>{OB.areaQ=el.value;rerender()},
-obLocate:()=>{if(!navigator.geolocation){toast('Location isn’t available here. Search for your area instead.');return}toast('Finding your approximate area…');navigator.geolocation.getCurrentPosition(()=>{OB.areaQ='Gulshan';if(cur().r==='area')rerender();toast('You seem to be near Gulshan-e-Iqbal. Only the area is kept.')},()=>toast('Location is blocked here. Search for your area instead.'),{timeout:8000,maximumAge:6e5})},
+obLocate:()=>{if(!navigator.geolocation){toast('Location isn’t available here. Search for your area instead.');return}toast('Finding your approximate area…');navigator.geolocation.getCurrentPosition(()=>{OB.areaQ='';if(cur().r==='area')rerender();toast('Location received. The prototype can’t turn it into an area name, so pick yours from the list.')},()=>toast('Location is blocked here. Search for your area instead.'),{timeout:8000,maximumAge:6e5})},
 obArea:el=>{const s=el.dataset.s;if(s==='live'){OB.area=V(el);go('block')}else if(s==='preview')toast(V(el)+' is a sample view only. Sign-ups open there later.');else A.obInterest(el)},
 obInterest:el=>openSheet(`<h2>${esc(V(el)||'Your area')} isn’t live yet</h2><p class="muted mt8">Mohalla opens one area at a time. Leave an email and we’ll tell you once, when it opens. No spam.</p><label class="lb" for="intEmail">Email</label><input id="intEmail" type="email" placeholder="you@example.com"><button class="btn full mt16" data-a="intSave">Notify me</button>`),
 intSave:()=>{if(!$('#intEmail').value.includes('@')){toast('Add a valid email');return}closeTopSheet();toast('Noted (demo). Nothing was sent.')},
@@ -1201,7 +1201,7 @@ delCmt:el=>{const p=findPost(el.dataset.p);p.comments=p.comments.filter(c=>c.id!
 /* composer */
 draftType:el=>{S.drafts.post.text=$('#postText').value;S.drafts.post.type=V(el);rerender()},
 draftText:el=>{S.drafts.post.text=el.value;save();checkPII()},
-audSheet:()=>openSheet(`<h2>Who can see this?</h2>${[['block','My block only','Confirmed neighbours in Block 7'],['nearby','Nearby blocks','When more blocks open'],['group','A group','Block 7 parents, Students & tutors']].map(a=>`<button class="opt ${(S.drafts.post||{}).aud===a[0]?'on':''}" data-a="setAud" data-v="${a[0]}"><span class="rd"></span><span class="lt"><b>${a[1]}</b><span>${a[2]}</span></span></button>`).join('')}`),
+audSheet:()=>openSheet(`<h2>Who can see this?</h2>${[['block','My block only','Confirmed neighbours in Block 7'],['nearby','Nearby blocks','Your block and the blocks around it'],['group','A group','Block 7 parents, Students & tutors']].map(a=>`<button class="opt ${(S.drafts.post||{}).aud===a[0]?'on':''}" data-a="setAud" data-v="${a[0]}"><span class="rd"></span><span class="lt"><b>${a[1]}</b><span>${a[2]}</span></span></button>`).join('')}`),
 setAud:el=>{S.drafts.post.text=($('#postText')||{}).value||S.drafts.post.text;S.drafts.post.aud=V(el);closeTopSheet();rerender()},
 draftPhoto:async el=>{const u=await photoFrom(el);if(u){S.drafts.post.text=$('#postText').value;S.drafts.post.ph=u;rerender()}},
 rmDraftPhoto:()=>{S.drafts.post.ph=null;rerender()},
@@ -1843,6 +1843,68 @@ A.nFilter=el=>{S.nF=V(el);rerender()}
 
 /* ---------- prototype map ---------- */
 SCREENMAP.push(['Round 2',[['composer','Composer'],['placePick','Place picker'],['reelNew','New video'],['studio','Business dashboard'],['adNew','Create an ad'],['adSettings','Ad settings'],['adPrefs','Ad preferences'],['myTools','Your tools'],['reps','Representatives'],['cityChannel','City channel']]])
+
+/* ---------- round 3: every area can join; your name and area on home ---------- */
+function myArea(){return me().area||'Gulshan-e-Iqbal'}
+function myBlock(){return me().area?(me().block||''):'Block 7'}
+function myPlace(){const b=myBlock();return b?b+', '+myArea():myArea()}
+function isPilotArea(){return myArea()==='Gulshan-e-Iqbal'}
+function isPilotBlock(){return isPilotArea()&&myBlock()==='Block 7'}
+function titleCase(s){return s.replace(/\s+/g,' ').replace(/\b\w/g,c=>c.toUpperCase())}
+
+/* audience labels follow your own area and block */
+function syncPlace(){AUDS[1][1]=myArea();AUDS[2][3]='Confirmed neighbours in '+(myBlock()||myArea());AUDS[3][3]=isPilotBlock()?'Block 7, Block 6 and Block 13-D':(myBlock()||'Your block')+' and the blocks around it'}
+{const o=render;render=d=>{syncPlace();return o(d)}}
+
+/* Where do you live? Every area is open; Gulshan-e-Iqbal is the pilot */
+SC.area.title='Your neighbourhood'
+SC.area.body=()=>{const raw=(OB.areaQ||'').trim(),q=raw.toLowerCase();const list=AREAS.filter(a=>a[0].toLowerCase().includes(q))
+ const exact=list.some(a=>a[0].toLowerCase()===q)
+ return `${OB.change?'':'<div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>'}<h1>${OB.change?'Change your area':'Where do you live?'}</h1><p class="muted mt8">People from every Karachi neighbourhood can join. Neighbours see your area and block, never your house.</p>
+ <div class="search mt16">${ic('search','s')}<input id="areaQ" type="search" placeholder="Search Karachi areas" value="${esc(OB.areaQ||'')}" data-in="areaSearch"></div>
+ <button class="btn ghost full mt12" data-a="obLocate">${ic('pin')}Use my approximate location</button>
+ <div class="group mt16">${list.map(a=>`<button class="li" data-a="obArea" data-v="${esc(a[0])}"><span class="lic ${a[1]==='pilot'?'t-teal':'t-blu'}">${ic('pin')}</span><span class="lt"><b>${esc(a[0])}</b><span>${a[1]==='pilot'?'Our pilot area, where we’re focusing first':'Open to join'}</span></span>${a[1]==='pilot'?'<span class="tag t-teal">Pilot</span>':ic('chev','chev')}</button>`).join('')}
+ ${raw.length>=2&&!exact?`<button class="li" data-a="obArea" data-v="${esc(titleCase(raw))}"><span class="lic t-pink">${ic('plus')}</span><span class="lt"><b>Join from “${esc(titleCase(raw))}”</b><span>Not on our list yet. You can still join.</span></span>${ic('chev','chev')}</button>`:''}</div>`}
+A.obArea=el=>{OB.area=V(el);OB.block='';go('block')}
+
+/* block, sector or phase */
+SC.block.title='Your block'
+SC.block.body=()=>{const g=OB.area==='Gulshan-e-Iqbal'
+ return `<h1>${esc(OB.area||'Your area')}</h1><p class="muted mt8">${g?'Pick your block. Block 7 is where the pilot started.':'Which block, sector or phase do you live in? Neighbours see this, never your house number.'}</p>
+ ${g?`<div class="mt16">${BLOCKS.map(b=>`<button class="opt ${OB.block===b[0]?'on':''}" data-a="obBlock" data-v="${esc(b[0])}"><span class="rd"></span><span class="lt"><b>${esc(b[0])}</b><span>${b[1]==='pilot'?'Pilot block. Neighbours are here.':'Open to join'}</span></span>${b[1]==='pilot'?'<span class="tag t-teal">Pilot</span>':''}</button>`).join('')}</div>`
+ :`<label class="lb" for="obBlk">Block, sector or phase</label><input id="obBlk" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Block H, Sector 11-B or Phase 6" value="${esc(OB.block||'')}" data-in="obBlkIn">`}
+ <button class="btn full mt16" id="obBlkGo" ${OB.block?'':'disabled'} data-a="obBlockGo">${OB.change?'Save':'Continue'}</button>`}
+A.obBlock=el=>{OB.block=V(el);rerender()}
+A.obBlkIn=el=>{OB.block=el.value.trim();const b=$('#obBlkGo');if(b)b.disabled=!OB.block}
+A.obBlockGo=()=>{const i=$('#obBlk');if(i)OB.block=i.value.trim().replace(/\s+/g,' ');if(!OB.block){toast('Add your block, sector or phase');return}
+ const u=me(),moved=u.area&&(u.area!==OB.area||u.block!==OB.block);u.area=OB.area;u.block=OB.block;save()
+ if(OB.change){OB.change=false;const re=moved&&u.residency==='confirmed';if(re)u.residency='pending';tab('home');toast('Your area is now '+myPlace()+(re?'. A host confirms you again in the new block.':''));return}
+ go('verifyMethod')}
+A.changeArea=()=>{closeAllSheets();OB.change=true;OB.areaQ='';OB.area='';OB.block='';go('area')}
+
+/* the name you type at sign-up is the name on home */
+{const o=A.obSignup;A.obSignup=el=>{o(el);const n=(OB.name||'').trim();if(n.length>=2){me().name=n;me().full=n;save()}}}
+
+/* confirm-you-live-here steps use your block; areas without a host say so */
+const NOHOST='Your block doesn’t have a volunteer host yet. Your request waits until one joins, and you can use Mohalla meanwhile.'
+{const o=SC.verifyMethod.body;SC.verifyMethod.body=p=>{let h=o(p).replace(/Block 7/g,esc(myBlock()||myArea()));if(!isPilotBlock())h=h.replace(/A volunteer host for [^<]*? checks privately\. They only see your name and street\./,NOHOST);return h}}
+{const o=SC.pending.body;SC.pending.body=p=>{let h=o(p);if(isPilotBlock())return h
+ return h.replace(/<p class="muted mt8">We asked the Block 7 host team[^<]*<\/p>/,`<p class="muted mt8">${esc(myBlock())} doesn’t have a block host yet. We’ll confirm you once one joins. You can look around and post meanwhile.</p>`).replace('Usually within a day (pilot target)','When a host joins your block')}}
+A.obSubmitVerify=()=>{if(OB.vm==='invite'){me().residency='confirmed';toast('Invite code accepted (demo). You’re a confirmed neighbour.');go('profileSetup')}else if(OB.vm==='host'){me().residency='pending';S.hostQueue.unshift({id:uid('hq'),name:OB.name||me().name,claim:myPlace(),method:'Host confirmation',t:now()});go('pending')}else{me().residency='none';go('profileSetup')}}
+A.simApprove=()=>{me().residency='confirmed';S.hostQueue=S.hostQueue.filter(h=>h.name!==(OB.name||me().name));notify('trust','Your residency in '+(myBlock()||myArea())+' was confirmed by a block host',['trust']);hap(20);toast('A block host confirmed you (simulated)');if(cur().r==='pending')go('profileSetup');else rerender()}
+
+/* welcome and home show your name and your area */
+function pilotNote(){return isPilotBlock()?'':`<div class="info mt8">${ic('info')}<div>You joined from <b>${esc(myPlace())}</b>. Gulshan-e-Iqbal is our pilot area, so this prototype’s sample posts come from Block 7 there.</div></div>`}
+{const o=SC.success.body;SC.success.body=p=>o(p).replace('Welcome to Block 7,','Welcome to '+esc(myBlock()||myArea())+',').replace('</p></div>','</p></div>'+pilotNote())}
+{const o=SC.home.body;SC.home.body=p=>{let h=o(p).replace(`${ic('pin')}Block 7, Gulshan-e-Iqbal${ic('down')}`,`${ic('pin')}${esc(myPlace())}${ic('down')}`)
+ const n=pilotNote();if(n){const m=h.match(/<div class="hello">[\s\S]*?data-tab="profile"[\s\S]*?<\/button><\/div>/);if(m)h=h.replace(m[0],m[0]+n)}
+ return h.replace('Be the first to post something for Block 7.','Be the first to post something for '+esc(myBlock()||myArea())+'.')}}
+A.areaSheet=()=>openSheet(`<h2>Your neighbourhood</h2><div class="card pad mt12 row" style="align-items:flex-start">${ic('pin')}<div><b>${esc(myBlock()||myArea())}</b><p class="small muted">${myBlock()?esc(myArea()):''}${isPilotBlock()?' · Pilot block':''}</p></div></div><p class="muted small mt12">You post in the block where you live. Neighbours see your area and block, never your house.</p><button class="btn ghost full mt16" data-a="changeArea">Change my area</button><button class="btn line full mt8" data-a="closeSheet">Close</button>`)
+
+/* your own profile line and badges use your block */
+{const o=badgeLine;badgeLine=id=>{const s=o(id);return id==='me'?s.replace(/Block 7$/,myBlock()||myArea()):s}}
+{const o=badges;badges=id=>{const L=o(id);return id==='me'?L.map(b=>b.map(x=>typeof x==='string'?x.replace('Block 7',myBlock()||myArea()):x)):L}}
+{const o=toast;toast=(m,opt)=>o(typeof m==='string'?m.replace('Posted to Block 7','Posted to '+(myBlock()||myArea())).replace('post in Block 7','post in '+(myBlock()||myArea())):m,opt)}
 
 /* boot */
 render('none')
